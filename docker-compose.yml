@@ -1,0 +1,62 @@
+version: "3.8"
+
+services:
+  auth-service:
+    build: ./services/auth-service
+    ports:
+      - "8081:8081"
+    env_file: .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  agent-service:
+    build: ./services/agent-service
+    ports:
+      - "8082:8082"
+    env_file: .env
+    restart: unless-stopped
+    depends_on:
+      auth-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  chat-service:
+    build: ./services/chat-service
+    ports:
+      - "8083:8083"
+    env_file: .env
+    restart: unless-stopped
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      agent-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8083/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_AUTH_URL: http://localhost:8081
+        NEXT_PUBLIC_AGENT_URL: http://localhost:8082
+        NEXT_PUBLIC_CHAT_URL: http://localhost:8083
+    ports:
+      - "3000:3000"
+    env_file: .env
+    restart: unless-stopped
+    depends_on:
+      - auth-service
+      - agent-service
+      - chat-service
