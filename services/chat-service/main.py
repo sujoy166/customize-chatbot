@@ -312,11 +312,16 @@ def analytics(agent_id: str):
                 (agent_id,),
             )
             last_activity = cursor.fetchone()[0]
+        # Ensure ISO format includes timezone (Z for UTC)
+        last_activity_str = None
+        if last_activity:
+            iso_str = last_activity.isoformat()
+            last_activity_str = iso_str if iso_str.endswith("Z") or "+" in iso_str else iso_str + "Z"
         return {
             "data": {
                 "totalConversations": int(total_conversations),
                 "totalMessages": int(total_messages),
-                "lastActivity": last_activity.isoformat() if last_activity else None,
+                "lastActivity": last_activity_str,
             }
         }
     except Exception as exc:

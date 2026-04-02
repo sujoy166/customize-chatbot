@@ -10,6 +10,12 @@ export const CHAT_API_URL = process.env.NEXT_PUBLIC_CHAT_URL || "http://localhos
 export async function fetchJson<T>(input: RequestInfo | URL, init?: RequestInit): Promise<T> {
   const response = await fetch(input, init);
   const contentType = response.headers.get("content-type") || "";
+  
+  // Handle 204 No Content responses
+  if (response.status === 204) {
+    return {} as T;
+  }
+  
   const payload: ApiErrorResponse | T | null = contentType.includes("application/json") ? await response.json() : null;
 
   if (!response.ok) {

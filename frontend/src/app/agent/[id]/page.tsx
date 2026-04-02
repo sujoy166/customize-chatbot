@@ -135,7 +135,14 @@ export default function AgentDetailPage() {
           </div>
           <div className="rounded-3xl border border-[#2a2a2a] bg-[#1a1a1a] p-5">
             <p className="text-sm text-gray-400">Last Activity</p>
-            <p className="mt-2 text-3xl font-semibold">{formatRelativeTime(analytics?.lastActivity)}</p>
+            {analytics?.lastActivity ? (
+              <div className="mt-2">
+                <p className="text-xl font-semibold">{formatRelativeTime(analytics.lastActivity)}</p>
+                <p className="mt-1 text-xs text-gray-500">{formatDate(analytics.lastActivity)}</p>
+              </div>
+            ) : (
+              <p className="mt-2 text-lg font-semibold text-gray-400">No activity yet</p>
+            )}
           </div>
         </section>
 
