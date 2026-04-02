@@ -200,6 +200,7 @@ async def chat(payload: ChatRequest, x_api_key: str | None = Header(default=None
             reply = response.choices[0].message.content or reply
         except Exception as exc:
             logger.error("LLM error: %s", exc)
+            reply = "I encountered an issue while processing your request. Please try again or contact support."
 
         with conn.cursor() as cursor:
             cursor.execute(

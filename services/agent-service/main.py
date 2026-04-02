@@ -26,11 +26,11 @@ AUTH_SERVICE_URL = os.getenv("AUTH_SERVICE_URL", "http://localhost:8081")
 CHAT_SERVICE_URL = os.getenv("CHAT_SERVICE_URL", "http://localhost:8083")
 
 FREE_MODELS = [
-    {"label": "StepFun Step 3.5 Flash (Default, Fast)", "value": "stepfun-ai/step-3.5-flash:free"},
-    {"label": "MiniMax M2.5 — 196K context", "value": "minimax/minimax-m2.5:free"},
-    {"label": "Mistral Small 3.2 — 128K context", "value": "mistralai/mistral-small-3.2-24b-instruct:free"},
-    {"label": "Google Gemma 3 12B — 128K context", "value": "google/gemma-3-12b-it:free"},
-    {"label": "Meta Llama 3.3 8B Instruct", "value": "meta-llama/llama-3.3-8b-instruct:free"},
+    {"label": "Auto Router (Recommended)", "value": "openrouter/auto"},
+    {"label": "Llama 2 7B Chat", "value": "meta-llama/llama-2-7b-chat"},
+    {"label": "Llama 2 13B Chat", "value": "meta-llama/llama-2-13b-chat"},
+    {"label": "Mistral 7B Instruct", "value": "mistralai/mistral-7b-instruct"},
+    {"label": "Zephyr 7B Beta", "value": "huggingface/zephyr-7b-beta"},
 ]
 
 app = FastAPI()
